@@ -9,7 +9,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type ImageStepProps = {
   onComplete: (imageUrl: string) => void;
-  location: LatLng;
+  location: LatLng | null;
 };
 
 export default function ImageStep({ onComplete }: ImageStepProps) {
@@ -43,13 +43,13 @@ export default function ImageStep({ onComplete }: ImageStepProps) {
     <div className="flex flex-col items-center gap-6 p-4 sm:p-6">
       <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-muted border-2 border-dashed flex items-center justify-center">
         {imagePreview ? (
-          <Image src={imagePreview} alt="Pré-visualização da arte" layout="fill" objectFit="cover" />
+          <Image src={imagePreview} alt="Pré-visualização da arte" fill objectFit="cover" />
         ) : (
           placeholder && (
             <Image 
               src={placeholder.imageUrl} 
               alt={placeholder.description} 
-              layout="fill" 
+              fill 
               objectFit="cover" 
               className="opacity-20"
               data-ai-hint={placeholder.imageHint}
